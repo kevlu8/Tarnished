@@ -616,6 +616,8 @@ namespace Search {
             // Singular Extensions
             bool doSE = !root && moveIsNull(ss->excluded) && depth >= 6 + ttPV && Move(ttData.move) == move &&
                         ttData.depth >= depth - 3 && ttData.bound != TTFlag::FAIL_LOW && !isMateScore(ttData.score);
+            bool doHDCNR = !root && cutnode && moveIsNull(ss->excluded) && depth >= 10 && ttHit && ttData.score >= beta
+                           && ttData.bound != TTFlag::FAIL_LOW && !isMateScore(ttData.score);
 
             int extension = 0;
 
@@ -642,6 +644,8 @@ namespace Search {
                 else if (cutnode)
                     extension = -2;
 
+            } else if (doHDCNR) {
+                extension = -1;
             }
 
             // Update Continuation History
